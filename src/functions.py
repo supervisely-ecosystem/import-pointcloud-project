@@ -1,12 +1,11 @@
 import functools
 import os
-import tarfile
-import zipfile
 from os.path import basename, dirname, normpath
 from typing import Callable
 
 import download_progress
 import globals as g
+from safe_archive import extract_archive
 import supervisely as sly
 from supervisely.pointcloud_annotation.constants import NAME, TAGS
 
@@ -142,7 +141,8 @@ def download_input_files(api, task_id, input_dir, input_file):
         api.file.download(g.TEAM_ID, input_file, archive_path, None, progress_cb)
 
         if sly.fs.is_archive(archive_path):
-            sly.fs.unpack_archive(archive_path, extract_dir)
+            extract_archive(archive_path, extract_dir)
+            sly.fs.remove_junk_from_dir(extract_dir)
             sly.fs.silent_remove(archive_path)
         else:
             raise Exception(
