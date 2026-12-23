@@ -5,9 +5,12 @@ from typing import Callable
 
 import download_progress
 import globals as g
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
 import supervisely as sly
 from supervisely.pointcloud_annotation.constants import NAME, TAGS
+
+
+guard_team_files_archives()
 
 
 def update_progress(count, api: sly.Api, task_id: int, progress: sly.Progress) -> None:
